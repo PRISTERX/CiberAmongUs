@@ -106,6 +106,7 @@ const Robots = (() => {
     c.lineJoin = 'round';
     c.lineWidth = 2.5;
     c.strokeStyle = dark;
+    const accent = o.evil ? '#ff3d6e' : ghost ? '#ffffff' : '#7ff6ff';
 
     // propulsor / cola de fantasma
     if (ghost) {
@@ -125,26 +126,61 @@ const Robots = (() => {
 
     // brazos
     const swing = o.moving ? Math.sin(t * 14) * 0.6 : Math.sin(t * 2 + seed) * 0.12;
-    for (const side of [-1, 1]) {
+    const arms = [
+      { side: -1, x: -16, y: 2, angle: -0.25 },
+      { side: 1, x: 16, y: 2, angle: 0.25 },
+      { side: 1, x: 16, y: -4, angle: 0.65, extra: true },
+    ];
+    for (const arm of arms) {
       c.save();
-      c.translate(side * 16, 2);
-      c.rotate(side * 0.25 + (side === face ? swing : -swing));
-      rr(c, -3, 0, 6, 13, 3); c.fillStyle = shade(color, -55); c.fill(); c.stroke();
+      c.translate(arm.x, arm.y);
+      const armSwing = arm.extra ? Math.sin(t * 3 + seed) * 0.3 : arm.side === face ? swing : -swing;
+      c.rotate(arm.angle + armSwing);
+      const metal = c.createLinearGradient(-3, 0, 3, 13);
+      metal.addColorStop(0, shade(color, 42));
+      metal.addColorStop(0.55, shade(color, -18));
+      metal.addColorStop(1, '#7585a8');
+      rr(c, -3, 0, 6, 13, 3); c.fillStyle = metal; c.fill(); c.stroke();
+      c.fillStyle = accent;
+      c.beginPath(); c.arc(0, 9, 1.8, 0, Math.PI * 2); c.fill();
       c.fillStyle = '#d9dcf5'; c.beginPath(); c.arc(0, 15, 4, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = accent; c.beginPath(); c.arc(0, 15, 1.4, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#d9dcf5'; c.lineWidth = 1.4;
+      c.beginPath();
+      c.moveTo(-2, 18); c.lineTo(-3.5, 20); c.lineTo(-1, 19.5);
+      c.moveTo(2, 18); c.lineTo(3.5, 20); c.lineTo(1, 19.5);
+      c.stroke();
       c.restore();
+      c.strokeStyle = dark; c.lineWidth = 2.5;
     }
 
     // cuerpo
-    rr(c, -15, -3, 30, 21, 7); c.fillStyle = color; c.fill(); c.stroke();
+    const bodyMetal = c.createLinearGradient(0, -3, 0, 18);
+    bodyMetal.addColorStop(0, shade(color, 38));
+    bodyMetal.addColorStop(0.48, color);
+    bodyMetal.addColorStop(1, shade(color, -38));
+    rr(c, -15, -3, 30, 21, 7); c.fillStyle = bodyMetal;
+    if (!ghost) { c.shadowColor = color; c.shadowBlur = 10; }
+    c.fill(); c.stroke();
+    c.shadowBlur = 0;
     c.fillStyle = 'rgba(255,255,255,0.22)'; rr(c, -12, -1, 6, 15, 3); c.fill();
+    for (const side of [-1, 1]) {
+      rr(c, side < 0 ? -13 : 9, 1, 4, 13, 2);
+      c.fillStyle = '#7787a7'; c.fill(); c.stroke();
+      c.fillStyle = accent;
+      c.fillRect(side < 0 ? -12 : 10, 4, 2, 2);
+      c.fillRect(side < 0 ? -12 : 10, 9, 2, 2);
+    }
     // núcleo del pecho
     const pulse = 0.6 + Math.sin(t * 4 + seed) * 0.4;
     rr(c, -7, 2, 14, 11, 4); c.fillStyle = dark; c.fill();
-    const coreColor = o.evil ? '#ff3d6e' : ghost ? '#ffffff' : '#7ff6ff';
+    const coreColor = accent;
     c.fillStyle = coreColor;
     if (!ghost) { c.shadowColor = coreColor; c.shadowBlur = 8 * pulse; }
+    c.strokeStyle = coreColor; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(0, 7.5, 5 + pulse, 0, Math.PI * 2); c.stroke();
     c.beginPath(); c.arc(0, 7.5, 3 + pulse, 0, Math.PI * 2); c.fill();
-    c.shadowBlur = 0;
+    c.shadowBlur = 0; c.strokeStyle = dark; c.lineWidth = 2.5;
 
     // cuello
     c.fillStyle = '#5b5f86'; c.fillRect(-4, -7, 8, 5);
@@ -155,12 +191,29 @@ const Robots = (() => {
     // cabeza
     c.save();
     c.scale(face, 1);
-    rr(c, -18, -36, 36, 30, 9); c.fillStyle = shade(color, 25); c.fill(); c.stroke();
+    const headMetal = c.createLinearGradient(-12, -38, 12, -5);
+    headMetal.addColorStop(0, shade(color, 58));
+    headMetal.addColorStop(0.48, shade(color, 25));
+    headMetal.addColorStop(1, shade(color, -28));
+    rr(c, -18, -36, 36, 30, 9); c.fillStyle = headMetal;
+    if (!ghost) { c.shadowColor = shade(color, 25); c.shadowBlur = 8; }
+    c.fill(); c.stroke();
+    c.shadowBlur = 0;
     // tornillos
     c.fillStyle = '#d9dcf5';
     c.beginPath(); c.arc(-18, -21, 3, 0, Math.PI * 2); c.fill(); c.stroke();
     // pantalla de la cara
     rr(c, -13, -31, 27, 20, 6); c.fillStyle = '#0d0726'; c.fill();
+    c.strokeStyle = accent; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(-9, -29); c.lineTo(9, -29); c.stroke();
+    c.fillStyle = 'rgba(127,246,255,0.3)';
+    c.fillRect(-11, -27 + ((t * 13) % 14), 22, 1.2);
+    c.fillStyle = '#d9dcf5';
+    for (const side of [-1, 1]) {
+      rr(c, side * 15 - 1.5, -19, 3, 7, 1); c.fill();
+      c.fillStyle = accent; c.fillRect(side * 15 - 1, -9, 2, 2);
+      c.fillStyle = '#d9dcf5';
+    }
     c.restore();
 
     // ojos (se dibujan sin espejo para poder mirar hacia los lados)

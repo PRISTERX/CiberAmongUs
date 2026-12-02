@@ -14,34 +14,173 @@
 
   <!-- ============ INICIO ============ -->
   <section id="screen-home" class="screen active">
+    <button id="menu-style-toggle" class="menu-style-toggle" type="button" aria-label="Cambiar estilo del menú">
+      <span class="menu-style-indicator"></span><span id="menu-style-label" aria-live="polite">Estilo: Neón</span>
+    </button>
     <div class="home-wrap">
-      <canvas id="hero-bot" width="220" height="200"></canvas>
-      <h1 class="logo" data-text="RED SEGURA">RED SEGURA</h1>
-      <p class="tagline">Uno de los robots de la red es un <b class="virus-word">virus disfrazado</b>. Cumplan sus misiones de seguridad y descúbranlo antes de que infecte a todos.</p>
-
-      <div class="panel home-panel">
-        <label class="field">
-          <span>¿Cómo se llama tu robot?</span>
-          <input id="in-name" maxlength="14" placeholder="Ej: Andrey" autocomplete="off">
-        </label>
-        <button id="btn-create" class="btn big primary">⚡ Crear una sala</button>
-        <div class="divider"><span>¿Te pasaron un código?</span></div>
-        <div class="join-row">
-          <input id="in-code" maxlength="4" placeholder="ABCD" autocomplete="off" aria-label="Código de la sala">
-          <button id="btn-join" class="btn big">🚀 Entrar</button>
+      <div class="home-hero">
+        <div class="hero-visual">
+          <div class="hero-orbit"></div>
+          <canvas id="hero-bot" width="220" height="200"></canvas>
+          <div class="hero-status"><i></i> SISTEMA EN LÍNEA</div>
+          <div id="hero-color" class="hero-color">Nuevo robot: Rojo neón</div>
         </div>
-        <p id="home-error" class="error" role="alert"></p>
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> RED SEGURA <b>/</b> PROTOCOLO DE DEFENSA</p>
+          <h1 class="logo" data-text="RED SEGURA">RED SEGURA</h1>
+          <p class="tagline">La red está bajo ataque. Cumple misiones, descubre al <b class="virus-word">virus disfrazado</b> y protege al equipo.</p>
+          <div class="hero-facts">
+            <div><b>3–6</b><span>jugadores</span></div>
+            <div><b>2</b><span>bandos</span></div>
+            <div><b>9</b><span>misiones</span></div>
+          </div>
+        </div>
       </div>
 
-      <details class="how panel">
-        <summary>¿Cómo se juega?</summary>
-        <ul>
-          <li><span class="how-ico">🛡️</span><div><b>Si eres Defensor:</b> recorre la red y cumple tus misiones. Cada misión sube el escudo; al llegar al 100 % ganan.</div></li>
-          <li><span class="how-ico">🦠</span><div><b>Si eres el Malware:</b> finge que trabajas, infecta robots cuando nadie te vea y lanza ataques para crear caos.</div></li>
-          <li><span class="how-ico">📢</span><div><b>¿Viste un robot infectado?</b> Repórtalo. En la reunión responde la pregunta (si aciertas, tu voto vale doble) y voten a quién expulsar.</div></li>
-          <li><span class="how-ico">🎮</span><div><kbd>WASD</kbd> o flechas para moverte · <kbd>E</kbd> usar · <kbd>R</kbd> reportar · <kbd>Q</kbd> infectar · <kbd>V</kbd> puerto secreto</div></li>
-        </ul>
-      </details>
+      <div class="home-actions">
+        <div class="panel home-panel">
+          <div class="home-card-head">
+            <span class="home-card-icon">⌁</span>
+            <div>
+              <p class="eyebrow">INICIO DE SESIÓN</p>
+              <h2>Entra a la red</h2>
+            </div>
+          </div>
+
+          <div id="account-box" class="account-box">
+            <div id="account-guest" class="account-guest">
+              <div class="account-head">
+                <span class="account-ico">🏅</span>
+                <div>
+                  <p class="eyebrow">TUS PUNTAJES</p>
+                  <h3>Entra con Google</h3>
+                </div>
+              </div>
+              <p class="account-text">Así tus partidas quedan guardadas en tu cuenta y puedes ver tu acumulado.</p>
+              <div id="google-button" class="google-button"><span class="account-note">Cargando Google…</span></div>
+              <p id="google-note" class="account-note" role="status"></p>
+
+              <details id="totp-box" class="totp-box">
+                <summary>🔐 Entrar con Google Authenticator</summary>
+                <form id="totp-login-form" class="totp-form" autocomplete="off">
+                  <label class="dev-field">
+                    <span>Usuario</span>
+                    <input id="totp-user" type="text" placeholder="tu_usuario" maxlength="24" autocomplete="username" required>
+                  </label>
+                  <label class="dev-field">
+                    <span>Código de 6 dígitos</span>
+                    <input id="totp-code" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="000000" autocomplete="one-time-code" required>
+                  </label>
+                  <button id="btn-totp-login" class="btn small totp-btn" type="submit">Entrar con código</button>
+                  <p id="totp-login-error" class="dev-error" role="alert"></p>
+                </form>
+                <button id="btn-totp-show-register" class="totp-link" type="button">¿Primera vez? Crear cuenta con Authenticator</button>
+
+                <form id="totp-register-form" class="totp-form hidden" autocomplete="off">
+                  <label class="dev-field">
+                    <span>Elige un usuario</span>
+                    <input id="totp-new-user" type="text" placeholder="ej: ana_2026" maxlength="24" autocomplete="username" required>
+                  </label>
+                  <button id="btn-totp-register" class="btn small totp-btn" type="submit">Generar código QR</button>
+                  <p id="totp-register-error" class="dev-error" role="alert"></p>
+                </form>
+
+                <div id="totp-qr-wrap" class="totp-qr-wrap hidden">
+                  <p class="totp-help">Escanea este QR con <b>Google Authenticator</b> (o Authy) y escribe el código que aparece.</p>
+                  <img id="totp-qr" class="totp-qr" alt="Código QR para Google Authenticator">
+                  <p class="totp-secret">Clave manual: <code id="totp-secret"></code></p>
+                  <label class="dev-field">
+                    <span>Código de 6 dígitos</span>
+                    <input id="totp-confirm-code" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="000000" autocomplete="one-time-code" required>
+                  </label>
+                  <button id="btn-totp-confirm" class="btn small totp-btn" type="button">Confirmar y entrar</button>
+                  <p id="totp-confirm-error" class="dev-error" role="alert"></p>
+                </div>
+              </details>
+            </div>
+            <div id="account-user" class="account-user hidden">
+              <span id="account-avatar" class="account-avatar hidden">🔐</span>
+              <img id="account-pic" class="account-pic hidden" alt="" referrerpolicy="no-referrer">
+              <div class="account-id">
+                <b id="account-name"></b>
+                <span id="account-email"></span>
+              </div>
+              <button id="btn-account-logout" class="btn small ghost-btn" type="button">Salir</button>
+            </div>
+            <div id="account-stats" class="account-stats hidden">
+              <div><b id="acc-games">0</b><span>partidas</span></div>
+              <div><b id="acc-wins">0</b><span>victorias</span></div>
+              <div><b id="acc-points">0</b><span>puntos</span></div>
+            </div>
+          </div>
+          <div class="divider"><span>o juega como invitado</span></div>
+
+          <label class="field">
+            <span>Nombre de tu robot</span>
+            <input id="in-name" maxlength="14" placeholder="Ej: Andrey" autocomplete="off">
+          </label>
+          <button id="btn-create" class="btn big primary">⚡ Crear una sala</button>
+          <div class="divider"><span>o únete con un código</span></div>
+          <div class="join-row">
+            <input id="in-code" maxlength="4" placeholder="ABCD" autocomplete="off" aria-label="Código de la sala">
+            <button id="btn-join" class="btn big">🚀 Entrar</button>
+          </div>
+          <p id="home-error" class="error" role="alert"></p>
+
+          <div id="dev-box" class="dev-box hidden">
+            <div class="divider"><span>🧪 modo desarrollador</span></div>
+            <form id="dev-login" class="dev-login" autocomplete="off">
+              <label class="dev-field">
+                <span>Usuario</span>
+                <input id="dev-user" type="text" placeholder="Usuario" autocomplete="username" maxlength="40" required>
+              </label>
+              <label class="dev-field">
+                <span>Contraseña</span>
+                <input id="dev-pass" type="password" placeholder="Contraseña" autocomplete="current-password" maxlength="60" required>
+              </label>
+              <button id="btn-dev-login" class="btn dev-btn" type="submit">🔐 Entrar</button>
+              <p id="dev-login-error" class="dev-error" role="alert"></p>
+            </form>
+            <div id="dev-controls" class="dev-controls hidden">
+              <p class="dev-session">✅ Sesión de desarrollador activa</p>
+              <div class="dev-row">
+                <button id="btn-dev-def" class="btn dev-btn" type="button">🛡️ Defensor</button>
+                <button id="btn-dev-mal" class="btn dev-btn" type="button">🦠 Malware</button>
+              </div>
+              <label class="dev-check"><input id="dev-sabotage" type="checkbox"> Empezar con DDoS</label>
+              <label class="dev-check"><input id="dev-racks" type="checkbox"> Empezar en Racks</label>
+              <label class="dev-check"><input id="dev-tasks" type="checkbox"> Misiones completadas</label>
+              <button id="btn-dev-logout" class="btn small ghost-btn dev-logout" type="button">Salir de desarrollador</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="how panel">
+          <summary><span>¿Cómo se juega?</span><b>+</b></summary>
+          <ul>
+            <li><span class="how-ico">🛡️</span><div><b>Defensores:</b> cumple misiones y llena el escudo para salvar la red.</div></li>
+            <li><span class="how-ico">🦠</span><div><b>Malware:</b> finge trabajar, infecta en secreto y sabotea el sistema.</div></li>
+            <li><span class="how-ico">📢</span><div><b>Reuniones:</b> reporta sospechosos, responde la pregunta y vota.</div></li>
+            <li><span class="how-ico">🛗</span><div><b>Elevador:</b> acércate al portal y pulsa <kbd>E</kbd> para visitar el Centro de Racks y volver.</div></li>
+            <li><span class="how-ico">🏆</span><div><b>Puntajes:</b> cada partida suma puntos y queda en el ranking del inicio.</div></li>
+            <li><span class="how-ico">🎮</span><div><kbd>WASD</kbd> moverse · <kbd>E</kbd> usar · <kbd>R</kbd> reportar · <kbd>Q</kbd> infectar · <kbd>V</kbd> puerto</div></li>
+          </ul>
+        </details>
+
+        <section id="leaderboard-panel" class="panel home-panel leaderboard-panel" aria-labelledby="lb-title">
+          <div class="home-card-head lb-head">
+            <span class="home-card-icon">🏆</span>
+            <div>
+              <p class="eyebrow">RANKING GLOBAL</p>
+              <h2 id="lb-title">Mejores puntajes</h2>
+            </div>
+            <button id="btn-lb-refresh" class="btn small ghost-btn lb-refresh" type="button" title="Actualizar ranking" aria-label="Actualizar ranking">↻</button>
+          </div>
+          <div class="lb-columns" aria-hidden="true"><span>#</span><span>Robot</span><span>Victorias</span><span>Puntos</span></div>
+          <ol id="leaderboard-list" class="leaderboard-list"><li class="lb-empty">Cargando…</li></ol>
+          <p id="leaderboard-note" class="muted small">Los puntajes se guardan al terminar cada partida.</p>
+        </section>
+      </div>
     </div>
   </section>
 
@@ -80,6 +219,7 @@
 
     <div class="hud-top">
       <div id="role-chip" class="role-chip"></div>
+      <div id="floor-chip" class="floor-chip"></div>
       <div class="shield">
         <div class="shield-label"><span>🛡️ Escudo de la red</span><b id="progress-num">0%</b></div>
         <div class="progress"><div id="progress-bar"></div></div>
@@ -91,10 +231,36 @@
       <ul id="task-list"></ul>
     </div>
 
-    <canvas id="minimap" width="200" height="130"></canvas>
+    <canvas id="minimap" width="200" height="200" aria-label="Minimapa circular del nivel"></canvas>
+
+    <div id="map-legend" class="map-legend hidden" aria-label="Leyenda y guía del minimapa">
+      <button id="legend-toggle" class="map-legend-head" aria-expanded="true">
+        <span>🗺️ Guía del mapa</span><b>−</b>
+      </button>
+      <div class="map-legend-body">
+        <div id="legend-goal" class="legend-goal">→ Explora el mapa</div>
+        <div><i class="dot dot-task"></i>Misión pendiente</div>
+        <div><i class="dot dot-portal"></i>Elevador</div>
+        <div><i class="dot dot-you"></i>Tú</div>
+        <div><i class="dot dot-team"></i>Compañeros</div>
+        <div id="legend-sab" class="hidden"><i class="dot dot-sab"></i>Ataque / llaves</div>
+        <div id="legend-port" class="hidden"><i class="dot dot-port"></i>Puertos secretos</div>
+        <div class="legend-tip">Sigue las flechas en pantalla →</div>
+      </div>
+    </div>
 
     <div id="sabotage-banner" class="sabotage-banner hidden"></div>
     <div id="ghost-banner" class="ghost-banner hidden">👻 Eres un fantasma: tus misiones todavía ayudan al equipo</div>
+
+    <div id="dev-tools" class="dev-tools hidden" aria-label="Herramientas de desarrollador">
+      <div class="dev-tools-head">🧪 DEV</div>
+      <button type="button" data-dev="ddos">🌊 DDoS</button>
+      <button type="button" data-dev="ransomware">🔒 Ransom</button>
+      <button type="button" data-dev="clearSabotage">🛑 Parar ataque</button>
+      <button type="button" data-dev="racks">🗄️ Racks</button>
+      <button type="button" data-dev="sector">🏢 Sector</button>
+      <button type="button" data-dev="allTasks">✅ Tareas</button>
+    </div>
 
     <div class="actions">
       <button id="act-sabotage" class="act hidden" title="Atacar">⚡<span>ATACAR</span></button>
@@ -167,6 +333,11 @@
       <p id="go-reason"></p>
       <canvas id="go-canvas" height="120"></canvas>
       <div id="go-roles" class="go-roles"></div>
+      <div id="go-scores-wrap" class="go-scores-wrap hidden">
+        <h3>🏆 Puntajes de esta partida</h3>
+        <div id="go-scores" class="go-scores"></div>
+        <p id="go-scores-note" class="muted center small"></p>
+      </div>
       <h3>💡 Lo que aprendimos hoy</h3>
       <ul id="go-lessons" class="lessons"></ul>
       <button id="btn-again" class="btn big primary">🔁 Jugar otra vez</button>
@@ -174,10 +345,17 @@
     </div>
   </div>
 
+  <div id="desktop-share" class="desktop-share hidden">
+    <span class="desktop-share-text">🖥️ Modo escritorio · otros jugadores entran desde su navegador a:</span>
+    <code id="desktop-url"></code>
+    <button id="btn-copy-lan" class="btn small ghost-btn" type="button">Copiar</button>
+  </div>
+
   <div id="toasts"></div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="shared/map.js"></script>
+  <script src="shared/colors.js"></script>
   <script src="js/content.js"></script>
   <script src="js/robots.js"></script>
   <script src="js/fx.js"></script>

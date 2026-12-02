@@ -87,11 +87,11 @@ const FX = (() => {
     }
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
   }
-  function popAt(x, y, n = 40) {
-    const colors = ['#ffd23f', '#7ff6ff', '#ff3d8b', '#3ef0a0'];
+  function popAt(x, y, n = 40, palette) {
+    const colors = palette || ['#ffd23f', '#7ff6ff', '#ff3d8b', '#3ef0a0'];
     for (let i = 0; i < (reduce ? 10 : n); i++) {
       const a = Math.random() * Math.PI * 2, s = 200 + Math.random() * 380;
-      conf.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 200, r: 0, vr: (Math.random() - 0.5) * 12, w: 6, h: 9, color: colors[i % 4], sway: 0, g: 700 });
+      conf.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 200, r: 0, vr: (Math.random() - 0.5) * 12, w: 6, h: 9, color: colors[i % colors.length], sway: 0, g: 700 });
     }
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
   }
